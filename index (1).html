@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Did you sleep na? 😴💤</title>
+<style>
+  body {
+    margin:0; height:100%;
+    font-family: "Comic Sans MS", system-ui;
+    background:#000;
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden; color:white;
+  }
+  .bg { position:fixed; inset:0; z-index:0; }
+  .bg img { width:100%; height:100%; object-fit:cover; }
+  .card {
+    position:relative; z-index:1;
+    background:rgba(0,0,0,0.55);
+    padding:25px; border-radius:20px; text-align:center;
+    width:90%; max-width:420px;
+  }
+  h1 { margin:10px 0; }
+  .buttons {
+    margin-top:20px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    position:relative;
+    height:120px;
+  }
+  button {
+    border:none; padding:12px 22px; border-radius:20px;
+    cursor:pointer; color:white; font-size:1rem;
+    position:relative;
+  }
+  #yesBtn { background:#4f87ff; }
+  #noBtn { background:#ff5aa6; }
+  #noMessage { display:none; margin-top:12px; color:#ffd3ec; font-weight:bold; }
+  .yesScreen { display:none; margin-top:20px; }
+  .yesScreen.show { display:block; }
+  .cat-blanket { width:100%; max-width:280px; border-radius:12px; margin-top:10px; }
+  .vinyl {
+    margin-top:25px;
+    width:120px; height:120px;
+    border-radius:50%;
+    background: radial-gradient(circle, #333 40%, #111 70%, #000 100%);
+    border: 6px solid #666;
+    margin-left:auto; margin-right:auto;
+    display:none;
+  }
+  .vinyl.spin { 
+    display:block;
+    animation: spin 4s linear infinite;
+  }
+  @keyframes spin {
+    from { transform:rotate(0deg);}
+    to { transform:rotate(360deg);}
+  }
+  footer { position:fixed; bottom:10px; width:100%; text-align:center; font-size:12px; opacity:.6 }
+</style>
+</head>
+<body>
+
+<!-- background cat GIF -->
+<div class="bg">
+  <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" alt="sleepy cat background">
+</div>
+
+<div class="card">
+  <div id="question">
+    <h1>Did you sleep na? 🌙💤</h1>
+    <p>I care about you — tulog kana pls 😌</p>
+
+    <div class="buttons" id="btnArea">
+      <button id="yesBtn" onclick="answerYes()">Yes 😴</button>
+      <button id="noBtn" onclick="handleNo()">Not yet 😔</button>
+    </div>
+
+    <div id="noMessage">Matulog kana pls 🥺💤</div>
+  </div>
+
+  <div id="yesScreen" class="yesScreen">
+    <h1>Good!! Sweet dreams ✨</h1>
+    <p>Sleep well my mama kristineeee🥰🥰🥰🎧</p>
+    <img class="cat-blanket" src="https://media1.giphy.com/media/v1.Y2lkPTZjMDliOTUyMmgyb2ZmbDV5YngwcXUxeTEyM2Z0OTZhZ2x3d2xsbmMyNmc2OTRyMSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/P2hcW1r1FYSeLS5GMy/giphy.gif" alt="cat under blanket">
+    <div class="vinyl" id="vinylDisk"></div>
+  </div>
+</div>
+
+<footer>made with care • sleep well 💖</footer>
+
+<!-- Hidden audio -->
+<audio id="song" preload="auto">
+  <source src="https://archive.org/download/mitski-my-love-mine-all-mine/Mitski%20-%20My%20Love%20Mine%20All%20Mine.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function handleNo(){
+  const noBtn = document.getElementById('noBtn');
+  const area = document.getElementById('btnArea');
+
+  const maxX = area.clientWidth - noBtn.offsetWidth;
+  const maxY = area.clientHeight - noBtn.offsetHeight;
+
+  // random position
+  const newLeft = Math.random() * maxX;
+  const newTop  = Math.random() * maxY;
+
+  noBtn.style.position = 'absolute';
+  noBtn.style.left = newLeft + 'px';
+  noBtn.style.top  = newTop + 'px';
+
+  document.getElementById('noMessage').style.display = 'block';
+  clearTimeout(window._msg);
+  window._msg = setTimeout(()=>document.getElementById('noMessage').style.display='none',1000);
+}
+
+function answerYes(){
+  document.getElementById('question').style.display='none';
+  document.getElementById('yesScreen').classList.add('show');
+  
+  const song = document.getElementById('song');
+  song.currentTime = 24; // start at "Moon tell me..."
+  song.play().catch(e=>console.log("Autoplay blocked:",e));
+  
+  // Start spinning vinyl
+  document.getElementById('vinylDisk').classList.add('spin');
+}
+</script>
+</body>
+</html>
